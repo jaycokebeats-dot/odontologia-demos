@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Urgencias Odontológicas en Belgrano | DentiSalud Group • Dra. Nathaly Martínez',
   description: 'Atención de urgencias dentales en Belgrano, CABA. Dolor agudo, fracturas, inflamación o traumatismos. Escribinos por WhatsApp para atención inmediata.',
   alternates: {
-    canonical: '/urgencias',
+    canonical: 'https://dentisaludgroup.com.ar/urgencias',
   },
 };
 

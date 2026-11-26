@@ -147,11 +147,11 @@ export function DentiSaludTratamientoDetailPage({ treatment: initialTreatment, b
                 {treatment.whoIsItForTitle || '¿Para quién está recomendado?'}
               </h2>
 
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className={`grid gap-6 ${treatment.whoIsItForItems.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
                 {treatment.whoIsItForItems.map((item, idx) => (
                   <div
                     key={idx}
-                    className="bg-white rounded-3xl p-7 border-2 border-teal-600/30 shadow-xs space-y-3 relative overflow-hidden"
+                    className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-teal-600/30 shadow-xs space-y-3 relative overflow-hidden flex flex-col justify-between"
                   >
                     <div className="w-8 h-8 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-xs">
                       0{idx + 1}
@@ -212,11 +212,11 @@ export function DentiSaludTratamientoDetailPage({ treatment: initialTreatment, b
                 {treatment.featuresTitle || '¿Por qué elegirnos?'}
               </h2>
 
-              <div className="flex flex-wrap justify-center gap-6">
+              <div className={`grid gap-6 ${treatment.features.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
                 {treatment.features.map((f, idx) => (
                   <div
                     key={idx}
-                    className="w-full md:w-[calc(33.333%-16px)] min-w-[280px] bg-[#EAF6F6] rounded-3xl p-7 border border-[#D5E8E8] space-y-2 flex flex-col justify-between"
+                    className="bg-[#EAF6F6] rounded-3xl p-6 sm:p-7 border border-[#D5E8E8] space-y-2 flex flex-col justify-between"
                   >
                     <div>
                       <h3 className="text-lg font-bold text-[#0A2540]">{f.title}</h3>
@@ -437,26 +437,73 @@ export function DentiSaludTratamientoDetailPage({ treatment: initialTreatment, b
           </div>
         </section>
 
-        {/* FAQPage Schema.org JSON-LD */}
-        {treatment.faqs && treatment.faqs.length > 0 && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                '@context': 'https://schema.org',
-                '@type': 'FAQPage',
-                mainEntity: treatment.faqs.map((f) => ({
-                  '@type': 'Question',
-                  name: f.question,
-                  acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: f.answer,
+        {/* Comprehensive Schema.org JSON-LD (MedicalWebPage + MedicalProcedure + FAQPage) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'MedicalWebPage',
+                  '@id': `https://dentisaludgroup.com.ar/tratamientos/${treatment.slug}/#webpage`,
+                  url: `https://dentisaludgroup.com.ar/tratamientos/${treatment.slug}`,
+                  name: `${treatment.title} en Belgrano | DentiSalud Group`,
+                  description: treatment.metaDescription,
+                  isPartOf: {
+                    '@id': 'https://dentisaludgroup.com.ar/#website',
                   },
-                })),
-              }),
-            }}
-          />
-        )}
+                  about: {
+                    '@type': 'MedicalProcedure',
+                    name: treatment.title,
+                    description: treatment.heroBajada,
+                  },
+                },
+                {
+                  '@type': 'MedicalProcedure',
+                  '@id': `https://dentisaludgroup.com.ar/tratamientos/${treatment.slug}/#procedure`,
+                  name: treatment.title,
+                  description: treatment.heroBajada,
+                  procedureType: 'https://schema.org/NoninvasiveProcedure',
+                  provider: {
+                    '@type': 'Dentist',
+                    name: 'DentiSalud Group',
+                    url: 'https://dentisaludgroup.com.ar',
+                    telephone: '+54 9 11 2877-9912',
+                    address: {
+                      '@type': 'PostalAddress',
+                      streetAddress: 'Ciudad de la Paz 1965',
+                      addressLocality: 'Belgrano',
+                      addressRegion: 'CABA',
+                      addressCountry: 'AR',
+                    },
+                  },
+                  performer: {
+                    '@type': 'Person',
+                    name: 'Dra. Nathaly Martínez',
+                    jobTitle: 'Directora Odontológica',
+                  },
+                },
+                ...(treatment.faqs && treatment.faqs.length > 0
+                  ? [
+                      {
+                        '@type': 'FAQPage',
+                        '@id': `https://dentisaludgroup.com.ar/tratamientos/${treatment.slug}/#faq`,
+                        mainEntity: treatment.faqs.map((f) => ({
+                          '@type': 'Question',
+                          name: f.question,
+                          acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: f.answer,
+                          },
+                        })),
+                      },
+                    ]
+                  : []),
+              ],
+            }),
+          }}
+        />
       </main>
 
       <DentiSaludFooter basePath={basePath} />

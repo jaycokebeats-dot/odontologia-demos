@@ -22,11 +22,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Tratamiento No Encontrado' };
   }
 
+  const cleanTitle = treatment.metaTitle.replace(/\s*\|\s*DentiSalud Group.*/i, '').trim();
+
   return {
-    title: treatment.metaTitle,
+    title: {
+      absolute: `${cleanTitle} | DentiSalud Group`,
+    },
     description: treatment.metaDescription,
     alternates: {
-      canonical: `/tratamientos/${treatment.slug}`,
+      canonical: `https://dentisaludgroup.com.ar/tratamientos/${treatment.slug}`,
+    },
+    openGraph: {
+      title: `${cleanTitle} | DentiSalud Group`,
+      description: treatment.metaDescription,
+      url: `https://dentisaludgroup.com.ar/tratamientos/${treatment.slug}`,
+      siteName: 'DentiSalud Group',
+      locale: 'es_AR',
+      type: 'website',
     },
   };
 }

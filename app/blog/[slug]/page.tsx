@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ],
     },
     alternates: {
-      canonical: `/blog/${article.slug}`,
+      canonical: `https://dentisaludgroup.com.ar/blog/${article.slug}`,
     },
   };
 }
