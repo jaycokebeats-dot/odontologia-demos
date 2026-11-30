@@ -125,6 +125,26 @@ export async function getSiteData(): Promise<SiteData> {
     }));
   };
 
+  const mergeTreatments = (loadedTreatments: TreatmentDetail[] = []): TreatmentDetail[] => {
+    if (!loadedTreatments || loadedTreatments.length === 0) return defaults.treatments;
+    return defaults.treatments.map((defT) => {
+      const match = loadedTreatments.find((t) => t.slug === defT.slug);
+      if (!match) return defT;
+      return {
+        ...defT,
+        ...match,
+        whoIsItForTitle: match.whoIsItForTitle || defT.whoIsItForTitle,
+        whoIsItForItems: (match.whoIsItForItems && match.whoIsItForItems.length > 0) ? match.whoIsItForItems : defT.whoIsItForItems,
+        processTitle: match.processTitle || defT.processTitle,
+        processSteps: (match.processSteps && match.processSteps.length > 0) ? match.processSteps : defT.processSteps,
+        featuresTitle: match.featuresTitle || defT.featuresTitle,
+        features: (match.features && match.features.length > 0) ? match.features : defT.features,
+        faqsTitle: match.faqsTitle || defT.faqsTitle,
+        faqs: (match.faqs && match.faqs.length >= (defT.faqs?.length || 0)) ? match.faqs : defT.faqs,
+      };
+    });
+  };
+
   // 1. Intentar desde Supabase
   if (supabase) {
     try {
@@ -144,7 +164,7 @@ export async function getSiteData(): Promise<SiteData> {
           },
           treatments:
             cloudData.treatments && cloudData.treatments.length > 0
-              ? cloudData.treatments
+              ? mergeTreatments(cloudData.treatments)
               : defaults.treatments,
           featuredPhotos: { ...defaults.featuredPhotos, ...(cloudData.featuredPhotos || {}) },
           cases: cloudData.cases && cloudData.cases.length > 0 ? cloudData.cases : defaults.cases,
@@ -173,7 +193,7 @@ export async function getSiteData(): Promise<SiteData> {
           },
           treatments:
             parsed.treatments && parsed.treatments.length > 0
-              ? parsed.treatments
+              ? mergeTreatments(parsed.treatments)
               : defaults.treatments,
           featuredPhotos: { ...defaults.featuredPhotos, ...(parsed.featuredPhotos || {}) },
           cases: parsed.cases && parsed.cases.length > 0 ? parsed.cases : defaults.cases,

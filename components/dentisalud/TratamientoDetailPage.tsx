@@ -20,7 +20,19 @@ interface TratamientoDetailPageProps {
 export function DentiSaludTratamientoDetailPage({ treatment: initialTreatment, basePath = '' }: TratamientoDetailPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { featuredPhotos, treatments, cases, info } = useSiteData();
-  const treatment = treatments.find((t) => t.slug === initialTreatment.slug) || initialTreatment;
+  const liveMatch = treatments.find((t) => t.slug === initialTreatment.slug);
+  const treatment: TreatmentDetail = {
+    ...initialTreatment,
+    ...(liveMatch || {}),
+    whoIsItForTitle: liveMatch?.whoIsItForTitle || initialTreatment.whoIsItForTitle,
+    whoIsItForItems: (liveMatch?.whoIsItForItems && liveMatch.whoIsItForItems.length > 0) ? liveMatch.whoIsItForItems : initialTreatment.whoIsItForItems,
+    processTitle: liveMatch?.processTitle || initialTreatment.processTitle,
+    processSteps: (liveMatch?.processSteps && liveMatch.processSteps.length > 0) ? liveMatch.processSteps : initialTreatment.processSteps,
+    featuresTitle: liveMatch?.featuresTitle || initialTreatment.featuresTitle,
+    features: (liveMatch?.features && liveMatch.features.length > 0) ? liveMatch.features : initialTreatment.features,
+    faqsTitle: liveMatch?.faqsTitle || initialTreatment.faqsTitle,
+    faqs: (liveMatch?.faqs && liveMatch.faqs.length >= (initialTreatment.faqs?.length || 0)) ? liveMatch.faqs : initialTreatment.faqs,
+  };
   const featuredPhoto = featuredPhotos[treatment.slug] || TREATMENT_FEATURED_PHOTOS[treatment.slug] || '/images/dentisalud/21_consultorio_principal.jpg';
   const consultationPrice = info.consultationPrice || '$40.000';
 
