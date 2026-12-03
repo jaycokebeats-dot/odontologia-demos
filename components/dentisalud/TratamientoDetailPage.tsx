@@ -399,6 +399,7 @@ export function DentiSaludTratamientoDetailPage({ treatment: initialTreatment, b
                   <div key={idx} className="border border-[#D5E8E8] rounded-2xl bg-white overflow-hidden shadow-2xs">
                     <button
                       onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                      aria-expanded={openFaq === idx}
                       className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-[#0A2540] text-sm sm:text-base hover:bg-slate-50 transition"
                     >
                       <span>{faq.question}</span>
@@ -408,13 +409,15 @@ export function DentiSaludTratamientoDetailPage({ treatment: initialTreatment, b
                         <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />
                       )}
                     </button>
-                    {openFaq === idx && (
-                      <div className="px-6 pb-6 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
-                        {faq.question.toLowerCase().includes('cuesta la consulta')
-                          ? `Actualmente tiene un valor de ${consultationPrice}.`
-                          : faq.answer}
-                      </div>
-                    )}
+                    <div
+                      className={`px-6 pb-6 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4 ${
+                        openFaq === idx ? 'block' : 'hidden'
+                      }`}
+                    >
+                      {faq.question.toLowerCase().includes('cuesta la consulta')
+                        ? `Actualmente tiene un valor de ${consultationPrice}.`
+                        : faq.answer}
+                    </div>
                   </div>
                 ))}
               </div>

@@ -10,7 +10,7 @@ interface NavbarProps {
   basePath?: string; // e.g. '' for root or '/d/dra-nathaly-martinez'
 }
 
-export function DentiSaludNavbar({ basePath = '/d/dra-nathaly-martinez' }: NavbarProps) {
+export function DentiSaludNavbar({ basePath = '' }: NavbarProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

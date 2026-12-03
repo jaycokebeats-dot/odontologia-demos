@@ -27,7 +27,7 @@ interface FooterProps {
   basePath?: string;
 }
 
-export function DentiSaludFooter({ basePath = '/d/dra-nathaly-martinez' }: FooterProps) {
+export function DentiSaludFooter({ basePath = '' }: FooterProps) {
   const { info } = useSiteData();
   const instagramUrl = info.socials?.instagram || DENTISALUD_INFO.socials.instagram;
   const tiktokUrl = info.socials?.tiktok || DENTISALUD_INFO.socials.tiktok;

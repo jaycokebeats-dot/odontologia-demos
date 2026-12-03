@@ -32,16 +32,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: 'Dentistas en Belgrano, CABA | DentiSalud Group • Dra. Nathaly Martínez',
       description: 'Implantes, diseño de sonrisa, ortodoncia, arreglo de caries y urgencias. Lun a sáb de 9 a 19:30. Reservá por WhatsApp.',
+      alternates: {
+        canonical: 'https://dentisaludgroup.com.ar/',
+      },
+      robots: {
+        index: false,
+        follow: true,
+      },
       openGraph: {
         title: 'Dentistas en Belgrano, CABA | DentiSalud Group',
         description: 'Implantes, diseño de sonrisa, ortodoncia, arreglo de caries y urgencias.',
         type: 'website',
         locale: 'es_AR',
-        url: 'https://odontologia-demos.vercel.app/d/dra-nathaly-martinez',
+        url: 'https://dentisaludgroup.com.ar/',
         siteName: 'DentiSalud Group',
         images: [
           {
-            url: 'https://odontologia-demos.vercel.app/images/dentisalud/35_recepci_n_doctora.jpg',
+            url: 'https://dentisaludgroup.com.ar/images/dentisalud/35_recepci_n_doctora.jpg',
             width: 1200,
             height: 630,
             alt: 'DentiSalud Group',

@@ -35,6 +35,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: treatment.metaTitle,
     description: treatment.metaDescription,
+    alternates: {
+      canonical: `https://dentisaludgroup.com.ar/tratamientos/${treatment.slug}`,
+    },
+    robots: {
+      index: false,
+      follow: true,
+    },
   };
 }
 

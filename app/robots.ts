@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/api/admin', '/d/', '/api/'],
+        disallow: ['/admin', '/api/admin', '/api/'],
       },
     ],
     sitemap: 'https://dentisaludgroup.com.ar/sitemap.xml',

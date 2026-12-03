@@ -13,11 +13,32 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/d/:slug',
+        destination: 'https://dentisaludgroup.com.ar/',
+        permanent: true,
+      },
+      {
+        source: '/d/:slug/:path+',
+        destination: 'https://dentisaludgroup.com.ar/:path+',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [
           {
             type: 'host',
             value: 'www.dentisaludgroup.com.ar',
+          },
+        ],
+        destination: 'https://dentisaludgroup.com.ar/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'odontologia-demos.vercel.app',
           },
         ],
         destination: 'https://dentisaludgroup.com.ar/:path*',

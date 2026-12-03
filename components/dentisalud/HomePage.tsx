@@ -342,6 +342,7 @@ export function DentiSaludHomePage({ basePath = '' }: HomePageProps) {
                 >
                   <button
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    aria-expanded={openFaq === idx}
                     className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-[#0A2540] text-base hover:bg-slate-50 transition"
                   >
                     <span>{faq.q}</span>
@@ -351,11 +352,13 @@ export function DentiSaludHomePage({ basePath = '' }: HomePageProps) {
                       <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />
                     )}
                   </button>
-                  {openFaq === idx && (
-                    <div className="px-6 pb-6 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4 bg-slate-50/50">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    className={`px-6 pb-6 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4 bg-slate-50/50 ${
+                      openFaq === idx ? 'block' : 'hidden'
+                    }`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               ))}
             </div>
